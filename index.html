@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El archivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Karla&display=swap" rel="stylesheet">
+<style>
+  :root { --fondo: #16202b; --texto: #e8edf2; --suave: #92a3b5; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 1rem/1.6 Karla, sans-serif; }
+  header, main { max-width: 1100px; margin: auto; padding: 20px; }
+  h1, h2 { font-family: "Bodoni Moda", serif; font-weight: 500; margin: 0 0 8px; }
+  a { color: inherit; }
+  #galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  #galeria img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #243241; }
+  #galeria a:hover img, #galeria a:focus img { outline: 3px solid var(--texto); }
+  iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; margin-bottom: 20px; }
+  .datos { color: var(--suave); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header><h1><a href="#" style="text-decoration:none">El archivo</a></h1></header>
+
+<main>
+  <div id="galeria"></div>
+  <article id="ficha" hidden></article>
+</main>
+
+<script>
+// ===== TUS PELÍCULAS: esta es la única parte que tenés que editar =====
+const peliculas = [
+  {
+    titulo: "napoleon",
+    anio: "1927",
+    director: "abel gance",
+    duracion: "333 min",
+    sinopsis: "es considerada, debido a sus innovadoras técnicas cinematográficas, como un clásico del cine mudo. la película trata de la primera parte de la vida de napoleón bonaparte, desde 1781, cuando está en la academia militar, hasta 1796, cuando, ya nombrado general, emprende la batalla de montenotte.
+
+.",
+    poster: "posters/pelicula1.jpg",
+    video: "https://ok.ru/video/18304511904358"
+  },
+  {
+    titulo: "Película de ejemplo 2",
+    anio: "1930",
+    director: "Nombre del director",
+    duracion: "75 min",
+    sinopsis: "Escribí acá de qué trata la película.",
+    poster: "posters/pelicula2.jpg",
+    video: "https://ok.ru/video/000000000"
+  }
+];
+// ===== De acá para abajo no hace falta tocar nada =====
+
+const galeria = document.getElementById("galeria");
+const ficha = document.getElementById("ficha");
+
+galeria.innerHTML = peliculas.map((p, i) =>
+  `<a href="#${i}"><img src="${p.poster}" alt="${p.titulo}"></a>`
+).join("");
+
+function mostrar() {
+  const p = peliculas[location.hash.slice(1)];
+  galeria.hidden = !!p;
+  ficha.hidden = !p;
+  // Al volver a la galería se vacía la ficha, así el video se detiene
+  ficha.innerHTML = p ? `
+    <iframe src="https://ok.ru/videoembed/${p.video.match(/\d+/)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <h2>${p.titulo}</h2>
+    <p class="datos">${p.anio}, dirigida por ${p.director}. ${p.duracion}.</p>
+    <p>${p.sinopsis}</p>
+    <p><a href="#">Volver a la galería</a></p>` : "";
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", mostrar);
+mostrar();
+</script>
+</body>
+</html>
